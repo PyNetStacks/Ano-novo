@@ -78,44 +78,50 @@
 
   /* ---------- PHOTOS (behind the letter) ---------- */
   #photos{
-    position:fixed; inset:0; z-index:4; pointer-events:none;
-    opacity:0; transition:opacity 2.6s ease;
-  }
-  #photos.on{ opacity:1; }
-  #photos::after{
-    content:""; position:absolute; inset:0;
-    background:
-      radial-gradient(ellipse 75% 75% at 50% 50%, rgba(3,6,14,.28) 0%, rgba(2,4,10,.72) 78%, rgba(1,3,8,.86) 100%),
-      linear-gradient(to bottom, rgba(2,5,12,.55), transparent 30%, transparent 70%, rgba(2,5,12,.6));
-  }
-  .photo-layer{
-    position:absolute; inset:0; opacity:0;
-    transition:opacity 2.4s ease;
-    will-change:opacity;
-  }
-  .photo-layer.active{ opacity:1; }
-  .photo-layer .bg{
-    position:absolute; inset:-8%; width:116%; height:116%;
-    object-fit:cover;
-    filter:blur(46px) brightness(.5) saturate(.9);
-    opacity:.55;
-    transform:scale(1.08);
-  }
-  .photo-layer .frame{
-    position:absolute; inset:4vh 6vw;
-    width:auto; height:auto;
-    object-fit:contain;
-    object-position:center;
-    filter:blur(1.6px) brightness(.68) saturate(.94);
-    opacity:0;
-    transition:opacity 2.4s ease;
-    animation:ken 13s ease-out forwards;
-  }
-  .photo-layer.active .frame{ opacity:1; }
-  @keyframes ken{
-    from{ transform:scale(1); }
-    to{ transform:scale(1.045); }
-  }
+  position:fixed; inset:0; z-index:4;
+  pointer-events:none; opacity:0;
+  transition:opacity 2.6s ease;
+}
+#photos.on{ opacity:1; }
+
+/* Suaviza a sombra escura por cima das fotos */
+#photos::after{
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 85% 85% at 50% 50%, rgba(3,6,14,.05) 0%, rgba(2,4,10,.35) 80%, rgba(1,3,8,.55) 100%),
+    linear-gradient(to bottom, rgba(2,5,12,.3), transparent 25%, transparent 75%, rgba(2,5,12,.35));
+}
+
+.photo-layer{
+  position:absolute; inset:0; opacity:0;
+  transition:opacity 2.4s ease; will-change:opacity;
+}
+.photo-layer.active{ opacity:1; }
+
+/* Fundo desfocado um pouco mais claro */
+.photo-layer .bg{
+  position:absolute; inset:-8%; width:116%; height:116%;
+  object-fit:cover;
+  filter:blur(40px) brightness(.65) saturate(1);
+  opacity:.7; transform:scale(1.08);
+}
+
+/* Foto principal nítida, brilhante e ocupando mais espaço */
+.photo-layer .frame{
+  position:absolute; inset:1.5vh 2vw;
+  width:calc(100% - 4vw); height:calc(100% - 3vh);
+  object-fit:contain; object-position:center;
+  filter:brightness(.95) saturate(1.05);
+  opacity:0; transition:opacity 2.4s ease;
+  animation:ken 13s ease-out forwards;
+}
+.photo-layer.active .frame{ opacity:1; }
+
+@keyframes ken{
+  from{ transform:scale(1); }
+  to{ transform:scale(1.045); }
+}
+
 
   /* ---------- COUNTDOWN ---------- */
   #countdownScreen{
